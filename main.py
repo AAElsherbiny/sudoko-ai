@@ -1,2 +1,5 @@
-"""Person B — final application entry point."""
-# TODO(Person B): import run_app and invoke it under the __main__ guard.
+"""Application entry point: python3 main.py"""
+from sudoku.ui.app import run_app
+
+if __name__ == "__main__":
+    run_app()

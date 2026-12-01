@@ -41,8 +41,9 @@ class Mode1Tests(unittest.TestCase):
         self.view.load_sample("stalled")
         self.view.finish()
         self.assertIn("STALLED", self.view.status.get())
-        self.view.generate_puzzle()
-        self.assertIn("Person B", self.view.status.get())
+        self.view.generate_puzzle()  # real generator (Person B)
+        self.view.finish()
+        self.assertIn("SOLVED", self.view.status.get())
         self.view.load_sample("hard")
         puzzle = self.view.initial.copy()
         with patch("sudoku.ui.mode1_view.generate", return_value=puzzle) as mocked:

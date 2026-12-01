@@ -31,7 +31,7 @@ class DomainGrid(tk.Frame):
                 for r in range(3):
                     for c in range(3):
                         cell = (br * 3 + r, bc * 3 + c)
-                        label = tk.Label(block, width=7, height=3, font=("TkDefaultFont", -12),
+                        label = tk.Label(block, width=7, height=3, pady=0, font=("TkDefaultFont", -12),
                                          bg="white", fg=INK, justify="center")
                         label.grid(row=r, column=c, padx=1, pady=1, sticky="nsew")
                         self.labels[cell] = label
@@ -78,7 +78,7 @@ class Mode1View(tk.Frame):
         tk.Label(self, text="Sudoku / AC-3 laboratory", font=("TkDefaultFont", 20, "bold"),
                  fg=INK, bg=BG).pack(anchor="w")
         tk.Label(self, text="Inspect the domains, revise arcs, and replay the causal tree.",
-                 fg=INK, bg=BG).pack(anchor="w", pady=(2, 10))
+                 fg=INK, bg=BG).pack(anchor="w", pady=(0, 4))
         bar = ttk.Frame(self)
         bar.pack(fill="x", pady=(0, 8))
         ttk.Combobox(bar, textvariable=self.difficulty, values=("easy", "intermediate", "hard"),
@@ -103,6 +103,10 @@ class Mode1View(tk.Frame):
         right = ttk.Frame(body)
         body.add(left, weight=0)
         body.add(right, weight=1)
+        legend = tk.Frame(left, bg=BG)
+        legend.pack(fill="x", side="bottom", pady=4)  # packed first so it is never clipped
+        for text, color in [("Given", GIVEN), ("Assigned", SINGLETON), ("Target", TARGET), ("Source", SOURCE), ("Conflict", ERROR)]:
+            tk.Label(legend, text=text, bg=color, fg=INK, padx=5, pady=3).pack(side="left", padx=2)
         tabs = ttk.Notebook(left)
         tabs.pack(fill="both", expand=True)
         domain_tab = ttk.Frame(tabs, padding=5)
@@ -116,10 +120,6 @@ class Mode1View(tk.Frame):
             tabs.add(board_tab, text="Sudoku board")
             self.shared_board = BoardView(board_tab, editable=False)
             self.shared_board.pack(fill="both", expand=True)
-        legend = tk.Frame(left, bg=BG)
-        legend.pack(fill="x", pady=6)
-        for text, color in [("Given", GIVEN), ("Assigned", SINGLETON), ("Target", TARGET), ("Source", SOURCE), ("Conflict", ERROR)]:
-            tk.Label(legend, text=text, bg=color, fg=INK, padx=5, pady=3).pack(side="left", padx=2)
         ttk.Label(right, text="Causal arc-consistency tree", font=("TkDefaultFont", 12, "bold")).pack(anchor="w", pady=(2, 6))
         tree_box = ttk.Frame(right)
         tree_box.pack(fill="both", expand=True)
@@ -285,8 +285,8 @@ def preview():
     """Independent Person A preview; final app entry point belongs to Person B."""
     root = tk.Tk()
     root.title("Sudoku CSP — Person A preview")
-    root.geometry("1120x760")
-    root.minsize(1000, 680)
+    root.geometry("1120x830")
+    root.minsize(1000, 780)
     Mode1View(root, use_shared_board=False).pack(fill="both", expand=True)
     root.mainloop()
 
